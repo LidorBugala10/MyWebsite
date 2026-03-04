@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="glass auth-container">
+    <h2 class="text-center mb-4">{{ 'Register' if register else 'Login' }}</h2>
+    <form action="{{ url_for('register' if register else 'login') }}" method="POST">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required placeholder="Enter your username">
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">{{ 'Create Account' if register else 'Sign
+            In' }}</button>
+    </form>
+
+    <div class="text-center mt-4">
+        {% if register %}
+        <p>Already have an account? <a href="{{ url_for('login') }}" style="color: var(--primary-color);">Login</a></p>
+        {% else %}
+        <p>Don't have an account? <a href="{{ url_for('register') }}" style="color: var(--primary-color);">Register</a>
+        </p>
+        <div class="glass"
+            style="margin-top: 20px; padding: 10px; font-size: 0.8rem; border-color: var(--accent-color);">
+            <p>Admin Access:<br>User: <strong>admin</strong> | Pass: <strong>admin</strong></p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

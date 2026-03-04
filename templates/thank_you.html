@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="glass text-center" style="max-width: 600px; margin: 60px auto; padding: 60px 40px;">
+    <!-- Confirmation Checkmark Icon -->
+    <div style="display: flex; justify-content: center; margin-bottom: 30px;">
+        <div style="background: rgba(0, 255, 127, 0.1); padding: 20px; border-radius: 50%; border: 2px solid #00ff7f;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00ff7f" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Thank You Message -->
+    <h1 style="font-size: 2.5rem; margin-bottom: 20px; color: var(--text-main);">Order Confirmed!</h1>
+    <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 40px; line-height: 1.6;">
+        Thank you for your purchase! We hope to see you again soon.<br>
+        <span style="font-size: 0.9rem; margin-top: 10px; display: inline-block;">A confirmation email has been sent to
+            you.</span>
+    </p>
+
+    <!-- Return to Home Button -->
+    <a href="{{ url_for('index') }}" class="btn btn-primary"
+        style="padding: 15px 40px; font-size: 1.1rem; box-shadow: 0 0 20px rgba(0, 210, 255, 0.4); text-decoration: none; display: inline-block;">
+        Return to Home Page
+    </a>
+</div>
+{% endblock %}
